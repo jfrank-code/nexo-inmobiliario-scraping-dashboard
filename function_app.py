@@ -16,7 +16,7 @@ def NexoDailyScraper(myTimer: func.TimerRequest) -> None:
     if myTimer.past_due:
         logging.info('La función se retrasó un poco, pero arrancando ahora mismo...')
 
-    logging.info('🚀 Iniciando extracción híbrida en Azure (Paginación + URLs Blindadas Antirecorte)...')
+    logging.info('Iniciando extracción híbrida en Azure (Paginación + URLs Blindadas Antirecorte)...')
     
     BASE_URL = "https://nexoinmobiliario.pe/home/search/getProjectsPagination"
     headers = {
@@ -50,7 +50,7 @@ def NexoDailyScraper(myTimer: func.TimerRequest) -> None:
             r = requests.post(BASE_URL, data=payload, headers=headers)
 
             if r.status_code != 200:
-                logging.error(f"❌ Error en la página {page} (Código: {r.status_code})")
+                logging.error(f" Error en la página {page} (Código: {r.status_code})")
                 break
 
             data = r.json()
@@ -58,10 +58,10 @@ def NexoDailyScraper(myTimer: func.TimerRequest) -> None:
 
             # Freno automático al vaciar o pasar el límite en la página 15
             if len(projects) == 0 or page > 40:
-                logging.info(f"🏁 ¡Extracción finalizada con éxito en la página {page}!")
+                logging.info(f" ¡Extracción finalizada con éxito en la página {page}!")
                 break
 
-            logging.info(f"📦 Página {page}: Procesando {len(projects)} proyectos...")
+            logging.info(f" Página {page}: Procesando {len(projects)} proyectos...")
 
             for p in projects:
                 id_fase = str(p.get("project_phase", ""))
@@ -107,7 +107,7 @@ def NexoDailyScraper(myTimer: func.TimerRequest) -> None:
 
         # Construcción del DataFrame final con toda la data consolidada
         df = pd.DataFrame(todos)
-        logging.info(f"📈 Filas consolidadas y listas para cargar a SQL: {df.shape[0]} registros.")
+        logging.info(f"Filas consolidadas y listas para cargar a SQL: {df.shape[0]} registros.")
 
         # Configuración segura con las variables de entorno de Azure
         PASSWORD = os.environ.get("AZURE_SQL_PASSWORD") 
