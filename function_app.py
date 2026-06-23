@@ -67,7 +67,7 @@ def NexoDailyScraper(myTimer: func.TimerRequest) -> None:
                 id_fase = str(p.get("project_phase", ""))
                 estado_texto = fases_mapeo.get(id_fase, "En planos") 
 
-                # 🎯 ESTRATEGIA ANTI-CORTE DE URLS VERIFICADA
+                # ESTRATEGIA ANTI-CORTE DE URLS VERIFICADA
                 full_slug = p.get("full_slug") or ""
                 
                 if "..." in full_slug or not full_slug:
